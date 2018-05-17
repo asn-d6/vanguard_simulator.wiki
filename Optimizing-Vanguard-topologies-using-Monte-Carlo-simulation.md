@@ -110,5 +110,10 @@ You can see that the results for compromising L1 are quite similar to the 2-3-8 
 
 ### Conclusion for the second guard layer (L2)
 
-We can see that choosing 2-3-8 over 2-4-8 gives us a few more hours of resistance before the L2 gets compromised. The results here heavily depend on the kind of compromising adversary we choose, and they do not seem so different for the ''rubberhose1'' adversary. We should experiment with more adversaries.
+We can see that choosing 2-3-8 over 2-4-8 gives us a few more hours of resistance before the L2 gets compromised. The results here heavily depend on the kind of compromising adversary we choose, and they do not seem so different for the ''rubberhose1'' adversary. We should experiment with more adversary types.
 
+We also need to do a more careful performance evaluation of how the performance differs between 2-3-8 and 2-4-8. In terms of the CBT optimization, moving to 2-4-8 gives us 16 additional path selections compared to 2-3-8 which might give a good performance boost.
+
+# Final conclusion
+
+It seems like 2-3-8 and 2-4-8 are the most likely topologies for our vanguard project. We should choose between these two depending on the performance analysis we do. We also need to do further testing with more adversary types.
