@@ -53,7 +53,7 @@ This quick rotation speed forces the adversary to launch a Sybil attack against 
 
 Here is a graph of the time until the first compromise of an L3 guard under the 2-3-6 topology:
 
-XXX graph
+![g3 2-3-6](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l3/time_to_g3_2-3-6_medium_rubberhose1_20180517-135033.jpg)
 
 You can see that:
 * The adversary instantly compromises a G3 with about _0.26 probability_. That can happen if the adversary succeeds a Sybil attack against the initial 6 L3 guards (it's the worst case scenario).
@@ -62,7 +62,7 @@ You can see that:
 
 And here is a graph of the time until **the first compromise of an L2 guard** under the 2-3-6 topology. This graph shows us the second-order effect of picking the L3 topology, which reflects on how fast the adversary gets to L2. This graph is in principle more important than the previous one because the adversary cares about getting to L2 or L1, and not about getting to L3.
 
-XXX graph
+![g2 2-3-6](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l3/time_to_g2_2-3-6_medium_rubberhose1_20180517-134917.jpg)
 
 You can see that:
 * The adversary compromises a G2 with 0.25 probability after 90 hours.
@@ -73,7 +73,7 @@ You can see that:
 
 Here is a graph of the time until the first compromise of an L3 guard under the 2-3-8 topology:
 
-XXX graph 
+![g3 2-3-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l3/time_to_g3_2-3-8_medium_rubberhose1_20180517-134711.jpg)
 
 You can see that:
 * The adversary instantly compromises a G3 with about _0.33 probability_. Compare that with 0.26 prob from 2-3-6.
@@ -82,7 +82,7 @@ You can see that:
 
 And here is the graph showing first compromise of an L2 guard under the 2-3-8 topology:
 
-XXX graph
+![g2 2-3-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l3/time_to_g2_2-3-8_medium_rubberhose1_20180517-134604.jpg)
 
 You can see that the results here are pretty much the same as with the 2-3-6 topology for the same adversary type.
 
