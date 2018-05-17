@@ -8,6 +8,10 @@ With regards to _security_, the less guards we havem the better we are off, beca
 
 See proposal from [#25544](https://trac.torproject.org/projects/tor/ticket/25544) for more details on the threat model and the rationale of vanguards.
 
+# How the simulation works
+
+XXX
+
 # Our options
 
 We start by considering various different L1-L2-L3 topologies. The big bucks right now are between **2-3-6, 2-3-8, 2-4-6, 2-4-8**.
@@ -17,3 +21,43 @@ Let's start by first considering the third guard layer:
 ## Figuring out the third guard layer (L3)
 
 The third guard layer rotates fast. This forces the adversary to launch a Sybil attack against L3 because there is not enough time to actually launch a compromise attack. Also our L3 layer is already exposed to the adversary (because it's connected to the non-pinned L4 layer) hence we don't care to hide it from the adversary that much. Our intuition here is to have many guards in the third layer to provide us with more path options and hence better performance.
+
+### 2-3-6 topology
+
+Here is a graph of the time until the first compromise of an L3 guard under the 2-3-6 topology:
+
+XXX graph
+
+You can see that:
+* The adversary instantly compromises a G3 with about 0.26 probability. That can happen succeeds a Sybil attack against the initial 6 L3 guards and it's the worst case scenario here.
+* The adversary compromises a G3 with 0.5 probability after about 50 hours.
+* The adversary compromises a G3 with 0.75 probability after about 120 hours.
+
+And here is a graph of the time until the first compromise of an L2 guard under the 2-3-6 topology. This graph shows us the second-order effect of picking the L3 topology, which reflects on how fast the adversary gets to L2.
+
+XXX graph
+
+You can see that:
+* XXX
+* XXX
+* XXX
+
+### 2-3-8 topology
+
+Here is a graph of the time until the first compromise of an L3 guard under the 2-3-8 topology:
+
+XXX graph 
+
+You can see that:
+* The adversary instantly compromises a G3 with about 0.33 probability. Compare that with 0.26 prob from 2-3-6.
+* The adversary compromises a G3 with 0.5 probability after about 35 hours. Compare that with 50 hours from 2-3-6.
+* The adversary compromises a G3 with 0.75 probability after about 75 hours. Compare that with 120 hours from 2-3-6.
+
+And here is the graph showing first compromise of an L2 guard under the 2-3-8 topology:
+
+XXX graph
+
+You can see that
+* XXX
+* XXX
+* XXX
