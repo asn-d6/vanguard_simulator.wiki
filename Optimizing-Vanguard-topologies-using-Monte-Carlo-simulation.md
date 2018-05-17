@@ -33,7 +33,7 @@ You can see that:
 * The adversary compromises a G3 with 0.5 probability after about _50 hours_.
 * The adversary compromises a G3 with 0.75 probability after about _120 hours_.
 
-And here is a graph of the time until the first compromise of an L2 guard under the 2-3-6 topology. This graph shows us the second-order effect of picking the L3 topology, which reflects on how fast the adversary gets to L2.
+And here is a graph of the time until **the first compromise of an L2 guard** under the 2-3-6 topology. This graph shows us the second-order effect of picking the L3 topology, which reflects on how fast the adversary gets to L2. This graph is in principle more important than the previous one because the adversary cares about getting to L2 or L1, and not about getting to L3.
 
 XXX graph
 
@@ -62,3 +62,51 @@ You can see that the results here are pretty much the same as with the 2-3-6 top
 ### Conclusion for the third guard layer (L3)
 
 Even though the 2-3-6 topology buys some more time until the L3 layer gets breached, we can see from the L2 graphs that the time to compromise L2 remains pretty much the same against the same adversary. We conclude that we can afford to go with 8 guards on the third layer since it improves performance for not so much loss on the security side.
+
+## Figuring out the second guard layer (L2)
+
+The second guard layer rotates with medium speed, and it's meant to be hard to Sybil but it should also not stick around long enough to allow multi-month compromise attacks to succeed. XXX specify rotation times
+
+Let's examine the various topologies we are considering here:
+XXX specify pwnage adversary types used in the graphs below
+
+### 2-3-8
+
+Here is another graph of the time until the first compromise of an L2 guard _(aka guard discovery)_ under the 2-3-8 topology:
+XXX graph
+
+You can see that:
+* The adversary has 0.14 probability of instant Sybiling the L2 layer (worst-case scenario).
+* The adversary has 0.5 probability of compromising L2 after 140 hours.
+* The adversary has 0.75 probability of compromising L2 after 220 hours.
+
+And here is the graph of time until compromising an L1 guard _(aka complete deanonymization) under the same topology and adversary type:
+
+XXX graph
+
+You can see that:
+* XXX
+* XXX
+* XXX
+
+### 2-4-8
+
+And here is a graph of the time until the first compromise of an L2 guard _(aka guard discovery)_ under the 2-4-8 topology:
+
+XXX graph
+
+You can see that:
+* The adversary has 0.18 probability of instantly Sybiling the L2 guard layer (worst-case censario).
+* The adversary has 0.5 probability of compromising the L2 after 120 hours.
+* The adversary has 0.75 probability of compromising the L2 after 190 hours.
+
+And here is the graph of time until compromising an L1 guard _(aka complete deanonymization) under the same topology and adversary type:
+
+XXX graph
+
+You can see that:
+* XXX
+* XXX
+* XXX
+
+### Conclusion for the second guard layer (L2)
