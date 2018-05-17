@@ -102,7 +102,7 @@ Let's examine the various topologies we are considering here:
 
 Here is another graph of the time until the first compromise of an L2 guard _(aka guard discovery)_ under the 2-3-8 topology:
 
-XXX graph
+![g2 2-3-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l2/time_to_g2_2-3-8_medium_rubberhose1_20180517-141235.jpg)
 
 You can see that:
 * The adversary has 0.14 probability of instantly compromising the L2 layer (worst-case scenario).
@@ -111,7 +111,7 @@ You can see that:
 
 And here is the graph of time until compromising an L1 guard _(aka complete deanonymization) under the same topology and adversary type:
 
-XXX graph
+![g1 2-3-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l2/time_to_g1_2-3-8_medium_rubberhose1_20180517-143007.jpg)
 
 You can see that:
 * The adversary compromises a G1 with 0.25 probability after about _170 hours_.
@@ -124,7 +124,7 @@ These results heavily depend on the kind of compromising adversary we have selec
 
 And here is a graph of the time until the first compromise of an L2 guard _(aka guard discovery)_ under the 2-4-8 topology:
 
-XXX graph
+![g2 2-4-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l2/time_to_g2_2-4-8_medium_rubberhose1_20180517-141438.jpg)
 
 You can see that:
 * The adversary has 0.18 probability of instantly Sybiling the L2 guard layer (worst-case censario).
@@ -133,7 +133,7 @@ You can see that:
 
 And here is the graph of time until compromising an L1 guard _(aka complete deanonymization) under the same topology and adversary type:
 
-XXX graph
+![g1 2-4-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l2/time_to_g1_2-4-8_medium_rubberhose1_20180517-143255.jpg)
 
 You can see that the results for compromising L1 are quite similar to the 2-3-8 case, which again is explained because of the choice of ''rubberhose1'' adversary.
 
