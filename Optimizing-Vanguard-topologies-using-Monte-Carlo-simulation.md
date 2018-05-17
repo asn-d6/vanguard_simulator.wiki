@@ -59,6 +59,6 @@ XXX graph
 
 You can see that the results here are pretty much the same as with the 2-3-6 topology for the same adversary type.
 
-### Conclusion
+### Conclusion for the third guard layer (L3)
 
 Even though the 2-3-6 topology buys some more time until the L3 layer gets breached, we can see from the L2 graphs that the time to compromise L2 remains pretty much the same against the same adversary. We conclude that we can afford to go with 8 guards on the third layer since it improves performance for not so much loss on the security side.
