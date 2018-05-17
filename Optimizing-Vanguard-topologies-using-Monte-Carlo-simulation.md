@@ -38,8 +38,8 @@ Through this analysis we are using the following parameters:
 
 # Our options
 
-We start by considering various different L1-L2-L3 topologies. The big bucks right now are between **2-3-6, 2-3-8, 2-4-6, 2-4-8**. We are pretty sure we want 2 guards on the first guard layer (also see [Tor proposal
-291](https://gitweb.torproject.org/torspec.git/tree/proposals/291-two-guard-nodes.txt), so we need to figure out the number of guards in the second and third layer.
+We start by considering various L1-L2-L3 topologies. We are pretty sure we want 2 guards on the first guard layer (also see [Tor proposal
+291](https://gitweb.torproject.org/torspec.git/tree/proposals/291-two-guard-nodes.txt), so we need to figure out the number of guards in the second and third layer. Based on our analysis, the big contenders right now are  **2-3-6, 2-3-8, 2-4-6, 2-4-8**. 
 
 Let's start by first considering the third guard layer:
 
@@ -47,7 +47,7 @@ Let's start by first considering the third guard layer:
 
 The third guard layer needs to rotate fast. In particular according to the vanguard proposal, guards on the third layer stick around between 1 hour and 48 hours according to the max(X,X) distribution for an average of 31.5 hours.
 
-This quick rotation speed forces the adversary to launch a Sybil attack against L3 because there is not enough time to actually launch a compromise attack. Also our L3 layer is already exposed to the adversary (because it's connected to the non-pinned L4 layer) hence we don't care to hide it from the adversary that much. Our intuition here is to have many guards in the third layer to provide us with more path options and hence better performance.
+This quick rotation speed **forces** the adversary to launch a Sybil attack against L3 because there is not enough time to actually launch a compromise attack. Also our L3 layer is already exposed to the adversary (because it's connected to the non-pinned L4 layer) hence we don't care to hide it from the adversary that much. Our intuition here is to have many guards in the third layer to provide us with more path options and hence better performance.
 
 ### 2-3-6 topology
 
@@ -56,7 +56,7 @@ Here is a graph of the time until the first compromise of an L3 guard under the 
 ![g3 2-3-6](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l3/time_to_g3_2-3-6_medium_rubberhose1_20180517-135033.jpg)
 
 You can see that:
-* The adversary instantly compromises a G3 with about _0.26 probability_. That can happen if the adversary succeeds a Sybil attack against the initial 6 L3 guards (it's the worst case scenario).
+* The adversary instantly compromises a G3 with about _0.26 probability_. That can happen if the adversary succeeds a Sybil attack against the initial six L3 guards (it's the worst case scenario).
 * The adversary compromises a G3 with 0.5 probability after about _50 hours_.
 * The adversary compromises a G3 with 0.75 probability after about _120 hours_.
 
@@ -71,7 +71,7 @@ You can see that:
 
 ### 2-3-8 topology
 
-Here is a graph of the time until the first compromise of an L3 guard under the 2-3-8 topology:
+Now let's examine the 2-3-8 topology. Here is a graph of the time until the first compromise of an L3 guard under the 2-3-8 topology:
 
 ![g3 2-3-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l3/time_to_g3_2-3-8_medium_rubberhose1_20180517-134711.jpg)
 
@@ -84,7 +84,7 @@ And here is the graph showing first compromise of an L2 guard under the 2-3-8 to
 
 ![g2 2-3-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l3/time_to_g2_2-3-8_medium_rubberhose1_20180517-134604.jpg)
 
-You can see that the results here are pretty much the same as with the 2-3-6 topology for the same adversary type.
+Even tho the results for G3 compromise were quite different, you can see that the results for G2 compromise are pretty much the same as with the 2-3-6 topology for the same adversary type.
 
 ### Conclusion for the third guard layer (L3)
 
@@ -94,7 +94,7 @@ This means that the two remaining contesting topologies right now are 2-3-8 and 
 
 ## Figuring out the second guard layer (L2)
 
-The second guard layer rotates with medium speed, and it's meant to be hard to Sybil but it should also not stick around long enough to allow multi-month compromise attacks to succeed. In particular, according to the vanguard proposal, guards on the second layer stick around between 1 day and 45 days according to the max(X,X) distribution for an average of 29.5 days.
+The second guard layer rotates with medium speed, and it's meant to be hard to Sybil but it should also not stick around long enough to allow slow compromise attacks to succeed. In particular, according to the vanguard proposal, guards on the second layer stick around between 1 day and 45 days according to the max(X,X) distribution for an average of 29.5 days.
 
 Let's examine the various topologies we are considering here:
 
@@ -109,7 +109,7 @@ You can see that:
 * The adversary has 0.5 probability of compromising L2 after 140 hours.
 * The adversary has 0.75 probability of compromising L2 after 220 hours.
 
-And here is the graph of time until compromising an L1 guard _(aka complete deanonymization) under the same topology and adversary type:
+And here is the graph of time until compromising an L1 guard _(aka complete deanonymization)_ under the same topology and adversary type:
 
 ![g1 2-3-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l2/time_to_g1_2-3-8_medium_rubberhose1_20180517-143007.jpg)
 
@@ -118,7 +118,7 @@ You can see that:
 * The adversary compromises a G1 with 0.5 probability after about _320 hours_.
 * The adversary compromises a G1 with 0.75 probability after about _1100 hours_.
 
-These results heavily depend on the kind of compromising adversary we have selected, and for the  case of ''rubberhose'' usually G1 gets compromised shortly (within 2 weeks) of the G2 compromise, except for rare cases where the adversary fails to initialize compromise G1 and needs to wait for a G1 rotation (that's why we see the explosion to 1100 hours with 0.25 probability).
+These results heavily depend on the kind of compromising adversary we have selected, and for the  case of _rubberhose_ usually G1 gets compromised shortly (within 2 weeks) of the G2 compromise, except for rare cases where the adversary fails to initially compromise G1 and needs to wait for a G1 rotation (that's why we see the explosion to 1100 hours with 0.25 probability).
 
 ### 2-4-8
 
@@ -127,19 +127,19 @@ And here is a graph of the time until the first compromise of an L2 guard _(aka 
 ![g2 2-4-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l2/time_to_g2_2-4-8_medium_rubberhose1_20180517-141438.jpg)
 
 You can see that:
-* The adversary has 0.18 probability of instantly Sybiling the L2 guard layer (worst-case censario).
-* The adversary has 0.5 probability of compromising the L2 after 120 hours.
-* The adversary has 0.75 probability of compromising the L2 after 190 hours.
+* The adversary has 0.18 probability of instantly Sybiling the L2 guard layer (worst-case censario). That was 0.14 in 2-3-8.
+* The adversary has 0.5 probability of compromising the L2 after 120 hours. That was 140 hours in 2-3-8.
+* The adversary has 0.75 probability of compromising the L2 after 190 hours. That was 220 hours in 2-3-8.
 
 And here is the graph of time until compromising an L1 guard _(aka complete deanonymization) under the same topology and adversary type:
 
 ![g1 2-4-8](https://raw.githubusercontent.com/asn-d6/vanguard_simulator/analysis/analysis_l2/time_to_g1_2-4-8_medium_rubberhose1_20180517-143255.jpg)
 
-You can see that the results for compromising L1 are quite similar to the 2-3-8 case, which again is explained because of the choice of ''rubberhose1'' adversary.
+You can see that the results for compromising L1 are quite similar to the 2-3-8 case, which again is explained because of how the ''rubberhose1'' adversary works.
 
 ### Conclusion for the second guard layer (L2)
 
-We can see that choosing 2-3-8 over 2-4-8 gives us a few more hours of resistance before the L2 gets compromised. The results here heavily depend on the kind of compromising adversary we choose, and they do not seem so different for the ''rubberhose1'' adversary. We should experiment with more adversary types.
+We can see that choosing 2-3-8 over 2-4-8 gives us a few more hours of resistance before the L2 gets compromised. That said, the results here heavily depend on the kind of compromising adversary we choose, and they do not seem so different for the ''rubberhose1'' adversary. We should experiment with more adversary types.
 
 We also need to do a more careful performance evaluation of how the performance differs between 2-3-8 and 2-4-8. In terms of the CBT optimization, moving to 2-4-8 gives us 16 additional path selections compared to 2-3-8 which might give a good performance boost.
 
