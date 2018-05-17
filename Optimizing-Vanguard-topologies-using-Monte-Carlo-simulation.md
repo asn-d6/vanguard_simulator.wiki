@@ -58,6 +58,6 @@ And here is the graph showing first compromise of an L2 guard under the 2-3-8 to
 XXX graph
 
 You can see that
-* XXX
-* XXX
-* XXX
+* The adversary compromises a G2 with 0.25 probability after 100 hours. Comprare that with
+* The adversary compromises a G2 with 0.5 probability after 120 hours. Compare that with
+* The adversary compromises a G2 with 0.75 probabiliy after 180 hours. Compare that with 
