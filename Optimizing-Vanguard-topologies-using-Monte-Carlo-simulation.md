@@ -28,13 +28,13 @@ deanonymizes the client.
 of the Tor network and eventually becoming the client's guards though the
 client's guard rotations. **"Pwnage" attacks** are meant to simulate the attacker
 compromising the client's guard nodes directly using software exploits or
-coercion attacks.]
+coercion attacks.
 
 ## Simulation parameters
 
 Through this analysis we are using the following parameters:
-- We use a **medium Sybil adversary** which has 0.05 probability to have Sybiled any guard chosen by the Tor client.
-- We use the **rubberhose pwnage adversary** which after it has targetted a given node, it has 50% chance that it will pwn it after 2 to 14 days.
+- We use a [medium Sybil adversary](https://github.com/asn-d6/vanguard_simulator/blob/master/adversary.py#L15) which has 0.05 probability to have Sybiled any guard chosen by the Tor client.
+- We use the [rubberhose pwnage adversary](https://github.com/asn-d6/vanguard_simulator/blob/master/adversary.py#L193) which after it has targetted a given node, it has 50% chance that it will pwn it after 2 to 14 days.
 
 # Our options
 
