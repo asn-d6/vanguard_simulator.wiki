@@ -85,9 +85,11 @@ And here is the graph of time until compromising an L1 guard _(aka complete dean
 XXX graph
 
 You can see that:
-* XXX
-* XXX
-* XXX
+* The adversary compromises a G1 with 0.25 probability after about _170 hours_.
+* The adversary compromises a G1 with 0.5 probability after about _320 hours_.
+* The adversary compromises a G1 with 0.75 probability after about _1100 hours_.
+
+These results heavily depend on the kind of compromising adversary we have selected, and for the  case of ''rubberhose1'' usually G1 gets compromised shortly (within 2 weeks) of the G2 compromise, except for rare cases where the adversary fails to initialize compromise G1 and needs to wait for a G1 rotation (that's why we see the explosion to 1100 hours with 0.25 probability).
 
 ### 2-4-8
 
@@ -104,9 +106,9 @@ And here is the graph of time until compromising an L1 guard _(aka complete dean
 
 XXX graph
 
-You can see that:
-* XXX
-* XXX
-* XXX
+You can see that the results for compromising L1 are quite similar to the 2-3-8 case, which again is explained because of the choice of ''rubberhose1'' adversary.
 
 ### Conclusion for the second guard layer (L2)
+
+We can see that choosing 2-3-8 over 2-4-8 gives us a few more hours of resistance before the L2 gets compromised. The results here heavily depend on the kind of compromising adversary we choose, and they do not seem so different for the ''rubberhose1'' adversary. We should experiment with more adversaries.
+
