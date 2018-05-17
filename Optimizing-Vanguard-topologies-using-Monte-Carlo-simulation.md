@@ -38,9 +38,9 @@ And here is a graph of the time until the first compromise of an L2 guard under 
 XXX graph
 
 You can see that:
-* XXX
-* XXX
-* XXX
+* The adversary compromises a G2 with 0.25 probability after 90 hours.
+* The adversary compromises a G2 with 0.5 probability after 120 hours.
+* The adversary compromises a G2 with 0.75 probability after 180 hours.
 
 ### 2-3-8 topology
 
@@ -57,7 +57,8 @@ And here is the graph showing first compromise of an L2 guard under the 2-3-8 to
 
 XXX graph
 
-You can see that
-* The adversary compromises a G2 with 0.25 probability after 100 hours. Comprare that with
-* The adversary compromises a G2 with 0.5 probability after 120 hours. Compare that with
-* The adversary compromises a G2 with 0.75 probabiliy after 180 hours. Compare that with 
+You can see that the results here are pretty much the same as with the 2-3-6 topology for the same adversary type.
+
+### Conclusion
+
+Even though the 2-3-6 topology buys some more time until the L3 layer gets breached, we can see from the L2 graphs that the time to compromise L2 remains pretty much the same against the same adversary. We conclude that we can afford to go with 8 guards on the third layer since it improves performance for not so much loss on the security side.
