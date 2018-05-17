@@ -29,9 +29,9 @@ Here is a graph of the time until the first compromise of an L3 guard under the 
 XXX graph
 
 You can see that:
-* The adversary instantly compromises a G3 with about 0.26 probability. That can happen succeeds a Sybil attack against the initial 6 L3 guards and it's the worst case scenario here.
-* The adversary compromises a G3 with 0.5 probability after about 50 hours.
-* The adversary compromises a G3 with 0.75 probability after about 120 hours.
+* The adversary instantly compromises a G3 with about _0.26 probability_. That can happen if the adversary succeeds a Sybil attack against the initial 6 L3 guards (it's the worst case scenario).
+* The adversary compromises a G3 with 0.5 probability after about _50 hours_.
+* The adversary compromises a G3 with 0.75 probability after about _120 hours_.
 
 And here is a graph of the time until the first compromise of an L2 guard under the 2-3-6 topology. This graph shows us the second-order effect of picking the L3 topology, which reflects on how fast the adversary gets to L2.
 
@@ -49,9 +49,9 @@ Here is a graph of the time until the first compromise of an L3 guard under the 
 XXX graph 
 
 You can see that:
-* The adversary instantly compromises a G3 with about 0.33 probability. Compare that with 0.26 prob from 2-3-6.
-* The adversary compromises a G3 with 0.5 probability after about 35 hours. Compare that with 50 hours from 2-3-6.
-* The adversary compromises a G3 with 0.75 probability after about 75 hours. Compare that with 120 hours from 2-3-6.
+* The adversary instantly compromises a G3 with about _0.33 probability_. Compare that with 0.26 prob from 2-3-6.
+* The adversary compromises a G3 with 0.5 probability after about _35 hours_. Compare that with 50 hours from 2-3-6.
+* The adversary compromises a G3 with 0.75 probability after about _75 hours_. Compare that with 120 hours from 2-3-6.
 
 And here is the graph showing first compromise of an L2 guard under the 2-3-8 topology:
 
